@@ -1,19 +1,53 @@
-:root {
-  --fundo: #16181d;
-  --superficie: #1e2128;
-  --superficie-2: #262a33;
-  --borda: #333844;
-  --texto: #e4e6eb;
-  --texto-suave: #9aa1ad;
-  --destaque: #3fa796;
-  --destaque-suave: #1f3b37;
-  --perigo: #c2554d;
-  color-scheme: dark;
+/* O tema de cores vem do Angular Material (cyan-orange, escuro), ligado no angular.json. */
+html,
+body {
+  height: 100%;
 }
 
 body {
   margin: 0;
-  background: var(--fundo);
-  color: var(--texto);
-  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font-family: Roboto, 'Segoe UI', system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+/* Cabeçalho padrão das páginas: título à esquerda, ações à direita. */
+.cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.cabecalho h1 {
+  margin: 0;
+}
+
+/* Formulários: um campo por linha, ocupando a largura. */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.acoes {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.receita {
+  color: #6fcf97;
+}
+
+.despesa {
+  color: #eb7a6f;
+}
+
+.vazio {
+  color: var(--mat-sys-on-surface-variant);
+  padding: 1rem;
 }

@@ -1,0 +1,36 @@
+<div class="cabecalho">
+  <h1>Olá, {{ auth.usuario()?.nome }}</h1>
+  <div class="acoes">
+    <a mat-flat-button routerLink="/transacoes"><mat-icon>add</mat-icon> Nova transação</a>
+    <a mat-stroked-button routerLink="/transferencia"><mat-icon>swap_horiz</mat-icon> Transferir</a>
+  </div>
+</div>
+
+@if (saldo(); as saldo) {
+  <mat-card class="total">
+    <mat-card-content>
+      <span class="rotulo">Saldo geral</span>
+      <span class="valor" [class.despesa]="saldo.total < 0">
+        {{ saldo.total | currency: 'BRL' }}
+      </span>
+    </mat-card-content>
+  </mat-card>
+
+  <h2>Saldo por conta</h2>
+  <div class="grade">
+    @for (conta of saldo.contas; track conta.id) {
+      <mat-card>
+        <mat-card-content>
+          <span class="rotulo">{{ conta.descricao }}</span>
+          <span class="valor" [class.despesa]="conta.saldo < 0">
+            {{ conta.saldo | currency: 'BRL' }}
+          </span>
+        </mat-card-content>
+      </mat-card>
+    } @empty {
+      <p class="vazio">
+        Nenhuma conta ainda. <a routerLink="/contas">Cadastre a primeira conta</a>.
+      </p>
+    }
+  </div>
+}

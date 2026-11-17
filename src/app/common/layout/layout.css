@@ -1,0 +1,37 @@
+.topo {
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  height: auto;
+  min-height: 64px;
+}
+
+.logo {
+  color: var(--mat-sys-primary);
+}
+
+.marca {
+  font-weight: 700;
+  margin-right: 1rem;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.menu a.ativo {
+  background: var(--mat-sys-secondary-container);
+}
+
+.usuario {
+  font-size: 0.9rem;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.conteudo {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}

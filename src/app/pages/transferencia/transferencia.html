@@ -1,0 +1,49 @@
+<div class="cabecalho">
+  <h1>Transferência entre contas</h1>
+</div>
+
+<mat-card class="cartao">
+  <mat-card-content>
+    <form class="formulario" [formGroup]="form" (ngSubmit)="transferir()">
+      <mat-form-field>
+        <mat-label>De (conta de origem)</mat-label>
+        <mat-select formControlName="contaOrigemId">
+          @for (conta of contas(); track conta.id) {
+            <mat-option [value]="conta.id">{{ conta.descricao }}</mat-option>
+          }
+        </mat-select>
+        <mat-error>Escolha a conta de origem</mat-error>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Para (conta de destino)</mat-label>
+        <mat-select formControlName="contaDestinoId">
+          @for (conta of contas(); track conta.id) {
+            <mat-option [value]="conta.id">{{ conta.descricao }}</mat-option>
+          }
+        </mat-select>
+        <mat-error>Escolha a conta de destino</mat-error>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Valor (R$)</mat-label>
+        <input matInput type="number" step="0.01" min="0.01" formControlName="valor" />
+        <mat-error>Informe um valor maior que zero</mat-error>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Data</mat-label>
+        <input matInput type="date" formControlName="data" />
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Observação (opcional)</mat-label>
+        <input matInput formControlName="descricao" />
+      </mat-form-field>
+
+      <div class="acoes">
+        <button mat-flat-button type="submit"><mat-icon>swap_horiz</mat-icon> Transferir</button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>

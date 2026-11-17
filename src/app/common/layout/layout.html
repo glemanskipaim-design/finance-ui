@@ -1,0 +1,27 @@
+<mat-toolbar class="topo">
+  <mat-icon class="logo">account_balance_wallet</mat-icon>
+  <span class="marca">MeuCaixa</span>
+
+  <nav class="menu">
+    @for (item of menu; track item.rota) {
+      <a
+        mat-button
+        [routerLink]="item.rota"
+        routerLinkActive="ativo"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        <mat-icon>{{ item.icone }}</mat-icon>
+        {{ item.titulo }}
+      </a>
+    }
+  </nav>
+
+  <span class="usuario">{{ auth.usuario()?.nome }}</span>
+  <button mat-icon-button (click)="sair()" aria-label="Sair" title="Sair">
+    <mat-icon>logout</mat-icon>
+  </button>
+</mat-toolbar>
+
+<main class="conteudo">
+  <router-outlet />
+</main>

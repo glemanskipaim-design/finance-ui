@@ -1,0 +1,52 @@
+<div class="cabecalho">
+  <h1>Categorias</h1>
+  <button mat-flat-button (click)="nova()"><mat-icon>add</mat-icon> Nova categoria</button>
+</div>
+
+<div class="duas-colunas">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>{{ categorias().length }} cadastradas</mat-card-title>
+      <span class="espaco"></span>
+      <button mat-button (click)="alternarOrdem()">
+        <mat-icon>sort_by_alpha</mat-icon> {{ ordemCrescente() ? 'A → Z' : 'Z → A' }}
+      </button>
+    </mat-card-header>
+    <mat-action-list>
+      @for (categoria of categoriasOrdenadas(); track categoria.id) {
+        <button mat-list-item type="button" (click)="abrir(categoria)" [activated]="selecionada()?.id === categoria.id">
+          {{ categoria.descricao }}
+        </button>
+      } @empty {
+        <p class="vazio">Nenhuma categoria cadastrada.</p>
+      }
+    </mat-action-list>
+  </mat-card>
+
+  @if (selecionada(); as categoria) {
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>{{ categoria.id ? 'Detalhes da categoria' : 'Nova categoria' }}</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <form class="formulario" [formGroup]="form" (ngSubmit)="salvar()">
+          <mat-form-field>
+            <mat-label>Descrição</mat-label>
+            <input matInput formControlName="descricao" placeholder="Ex.: Mercado" />
+            <mat-error>Informe a descrição</mat-error>
+          </mat-form-field>
+
+          <div class="acoes">
+            <button mat-flat-button type="submit">Salvar</button>
+            <button mat-button type="button" (click)="fechar()">Cancelar</button>
+            @if (categoria.id) {
+              <button mat-button type="button" class="despesa" (click)="excluir()">
+                <mat-icon>delete</mat-icon> Excluir
+              </button>
+            }
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  }
+</div>

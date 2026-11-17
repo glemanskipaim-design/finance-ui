@@ -1,0 +1,160 @@
+<div class="cabecalho">
+  <h1>Transações</h1>
+  <button mat-flat-button (click)="nova()"><mat-icon>add</mat-icon> Nova transação</button>
+</div>
+
+<!-- Filtros -->
+<div class="filtros">
+  <mat-form-field>
+    <mat-label>Conta</mat-label>
+    <mat-select [formControl]="filtroConta">
+      <mat-option [value]="null">Todas</mat-option>
+      @for (conta of contas(); track conta.id) {
+        <mat-option [value]="conta.id">{{ conta.descricao }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Categoria</mat-label>
+    <mat-select [formControl]="filtroCategoria">
+      <mat-option [value]="null">Todas</mat-option>
+      @for (categoria of categorias(); track categoria.id) {
+        <mat-option [value]="categoria.id">{{ categoria.descricao }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+</div>
+
+<!-- Formulário (nova ou detalhe) -->
+@if (selecionada(); as t) {
+  <mat-card class="detalhe">
+    <mat-card-header>
+      <mat-card-title>
+        {{ t.transferencia ? 'Transferência' : t.id ? 'Detalhes da transação' : 'Nova transação' }}
+      </mat-card-title>
+      @if (t.transferencia) {
+        <mat-card-subtitle>Transferências não podem ser editadas, só excluídas.</mat-card-subtitle>
+      }
+    </mat-card-header>
+    <mat-card-content>
+      <form class="grade-form" [formGroup]="form" (ngSubmit)="salvar()">
+        <mat-form-field class="largo">
+          <mat-label>Descrição</mat-label>
+          <input matInput formControlName="descricao" />
+          <mat-error>Informe a descrição</mat-error>
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Tipo</mat-label>
+          <mat-select formControlName="tipo">
+            <mat-option value="D">Despesa</mat-option>
+            <mat-option value="R">Receita</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Valor (R$)</mat-label>
+          <input matInput type="number" step="0.01" min="0.01" formControlName="valor" />
+          <mat-error>Informe um valor maior que zero</mat-error>
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Data</mat-label>
+          <input matInput type="date" formControlName="dataTransacao" />
+          <mat-error>Informe a data</mat-error>
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Conta</mat-label>
+          <mat-select formControlName="contaId">
+            @for (conta of contas(); track conta.id) {
+              <mat-option [value]="conta.id">{{ conta.descricao }}</mat-option>
+            }
+          </mat-select>
+          <mat-error>Escolha a conta</mat-error>
+        </mat-form-field>
+
+        @if (!t.transferencia) {
+          <mat-form-field>
+            <mat-label>Categoria</mat-label>
+            <mat-select formControlName="categoriaId">
+              @for (categoria of categorias(); track categoria.id) {
+                <mat-option [value]="categoria.id">{{ categoria.descricao }}</mat-option>
+              }
+            </mat-select>
+            <mat-error>Escolha a categoria</mat-error>
+          </mat-form-field>
+        }
+
+        <div class="acoes largo">
+          @if (!t.transferencia) {
+            <button mat-flat-button type="submit">Salvar</button>
+          }
+          <button mat-button type="button" (click)="fechar()">Cancelar</button>
+          @if (t.id) {
+            <button mat-button type="button" class="despesa" (click)="excluir()">
+              <mat-icon>delete</mat-icon> Excluir
+            </button>
+          }
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+}
+
+<!-- Lista -->
+<mat-card>
+  <table mat-table [dataSource]="transacoes()">
+    <ng-container matColumnDef="data">
+      <th mat-header-cell *matHeaderCellDef>Data</th>
+      <td mat-cell *matCellDef="let t">{{ t.dataTransacao | date: 'dd/MM/yyyy' : 'UTC' }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="descricao">
+      <th mat-header-cell *matHeaderCellDef>Descrição</th>
+      <td mat-cell *matCellDef="let t">{{ t.descricao }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="conta">
+      <th mat-header-cell *matHeaderCellDef>Conta</th>
+      <td mat-cell *matCellDef="let t">{{ t.conta.descricao }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="categoria">
+      <th mat-header-cell *matHeaderCellDef>Categoria</th>
+      <td mat-cell *matCellDef="let t">
+        @if (t.transferencia) {
+          <mat-icon inline>swap_horiz</mat-icon> Transferência
+        } @else {
+          {{ t.categoria?.descricao }}
+        }
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="valor">
+      <th mat-header-cell *matHeaderCellDef class="direita">Valor</th>
+      <td
+        mat-cell
+        *matCellDef="let t"
+        class="direita"
+        [class.receita]="t.tipo === 'R'"
+        [class.despesa]="t.tipo === 'D'"
+      >
+        {{ t.tipo === 'D' ? '-' : '+' }} {{ t.valor | currency: 'BRL' }}
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="colunas"></tr>
+    <tr
+      mat-row
+      *matRowDef="let t; columns: colunas"
+      class="linha"
+      [class.selecionada]="selecionada()?.id === t.id"
+      (click)="abrir(t)"
+    ></tr>
+  </table>
+  @if (transacoes().length === 0) {
+    <p class="vazio">Nenhuma transação encontrada.</p>
+  }
+</mat-card>

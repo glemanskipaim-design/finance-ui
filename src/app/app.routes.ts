@@ -1,19 +1,27 @@
 import { Routes } from '@angular/router';
-import { Pagina1 } from './pagina1/pagina1';
-import { Conta } from './conta/conta';
+import { authGuard } from './common/auth/auth.guard';
+import { Layout } from './common/layout/layout';
+import { Categoria } from './pages/categoria/categoria';
+import { Conta } from './pages/conta/conta';
+import { Dashboard } from './pages/dashboard/dashboard';
+import { Login } from './pages/login/login';
+import { Transacao } from './pages/transacao/transacao';
+import { Transferencia } from './pages/transferencia/transferencia';
 
 export const routes: Routes = [
+  { path: 'login', component: Login },
   {
+    // Todas as telas internas passam pelo guard (precisa estar logado).
     path: '',
-    redirectTo: 'conta',
-    pathMatch: 'full',
+    component: Layout,
+    canActivate: [authGuard],
+    children: [
+      { path: '', component: Dashboard },
+      { path: 'contas', component: Conta },
+      { path: 'categorias', component: Categoria },
+      { path: 'transacoes', component: Transacao },
+      { path: 'transferencia', component: Transferencia },
+    ],
   },
-  {
-    path: 'pagina1',
-    component: Pagina1,
-  },
-  {
-    path: 'conta',
-    component: Conta,
-  },
+  { path: '**', redirectTo: '' },
 ];

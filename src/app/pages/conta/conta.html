@@ -1,0 +1,52 @@
+<div class="cabecalho">
+  <h1>Contas</h1>
+  <button mat-flat-button (click)="nova()"><mat-icon>add</mat-icon> Nova conta</button>
+</div>
+
+<div class="duas-colunas">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>{{ contas().length }} cadastradas</mat-card-title>
+      <span class="espaco"></span>
+      <button mat-button (click)="alternarOrdem()">
+        <mat-icon>sort_by_alpha</mat-icon> {{ ordemCrescente() ? 'A → Z' : 'Z → A' }}
+      </button>
+    </mat-card-header>
+    <mat-action-list>
+      @for (conta of contasOrdenadas(); track conta.id) {
+        <button mat-list-item type="button" (click)="abrir(conta)" [activated]="selecionada()?.id === conta.id">
+          {{ conta.descricao }}
+        </button>
+      } @empty {
+        <p class="vazio">Nenhuma conta cadastrada.</p>
+      }
+    </mat-action-list>
+  </mat-card>
+
+  @if (selecionada(); as conta) {
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>{{ conta.id ? 'Detalhes da conta' : 'Nova conta' }}</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <form class="formulario" [formGroup]="form" (ngSubmit)="salvar()">
+          <mat-form-field>
+            <mat-label>Descrição</mat-label>
+            <input matInput formControlName="descricao" placeholder="Ex.: Banco do Brasil" />
+            <mat-error>Informe a descrição</mat-error>
+          </mat-form-field>
+
+          <div class="acoes">
+            <button mat-flat-button type="submit">Salvar</button>
+            <button mat-button type="button" (click)="fechar()">Cancelar</button>
+            @if (conta.id) {
+              <button mat-button type="button" class="despesa" (click)="excluir()">
+                <mat-icon>delete</mat-icon> Excluir
+              </button>
+            }
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  }
+</div>
