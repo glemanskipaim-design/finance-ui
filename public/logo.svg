@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Banco Sentry: o "S" de traço único do Sentry, cortado por uma barra vertical (vira um $). -->
+  <rect width="64" height="64" rx="12" fill="#0a1622"/>
+  <g fill="none" stroke="#3fd8c2" stroke-width="6.5" stroke-linejoin="miter" stroke-linecap="butt">
+    <path d="M50 13H21l-7 7v5l7 6h22l7 6v7l-7 7H14"/>
+    <path d="M32 4v9M32 51v9"/>
+  </g>
+</svg>

@@ -1,4 +1,4 @@
-# finance-ui — MeuCaixa (front-end)
+# finance-ui — Banco Sentry (front-end)
 
 Interface de gestão financeira feita com **Angular 22** + **Angular Material**.
 A API (Quarkus) está no repositório **finance-api**: ela precisa estar rodando em `http://localhost:8080`.

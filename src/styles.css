@@ -1,4 +1,16 @@
-/* O tema de cores vem do Angular Material (cyan-orange, escuro), ligado no angular.json. */
+/* O tema vem do Angular Material (cyan-orange, escuro, ligado no angular.json);
+   aqui só trocamos algumas cores pelas da marca Banco Sentry (verde-água sobre azul-marinho). */
+:root {
+  --mat-sys-primary: #3fd8c2;
+  --mat-sys-on-primary: #0a1622;
+  --mat-sys-surface: #0a1622;
+  --mat-sys-surface-container-low: #10202f;
+  --mat-sys-surface-container: #132536;
+  --mat-sys-surface-container-high: #1a2e42;
+  --mat-sys-surface-container-highest: #1f3549;
+  --mat-sys-secondary-container: #1d3a46;
+}
+
 html,
 body {
   height: 100%;
