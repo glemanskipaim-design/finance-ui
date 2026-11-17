@@ -1,1 +1,19 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --fundo: #16181d;
+  --superficie: #1e2128;
+  --superficie-2: #262a33;
+  --borda: #333844;
+  --texto: #e4e6eb;
+  --texto-suave: #9aa1ad;
+  --destaque: #3fa796;
+  --destaque-suave: #1f3b37;
+  --perigo: #c2554d;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}

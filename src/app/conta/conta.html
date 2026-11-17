@@ -13,11 +13,21 @@
 
   <div class="conta-content">
     <aside class="lista-contas">
-      <h3>Lista</h3>
+      <div class="lista-topo">
+        <h3>Lista</h3>
+        <button
+          type="button"
+          class="btn-ordem"
+          (click)="alternarOrdem()"
+          [attr.aria-label]="ordemCrescente() ? 'Ordenar de Z a A' : 'Ordenar de A a Z'"
+        >
+          {{ ordemCrescente() ? 'A → Z' : 'Z → A' }}
+        </button>
+      </div>
 
       <ul>
         <li
-          *ngFor="let conta of contas()"
+          *ngFor="let conta of contasOrdenadas()"
           [class.selected]="contaSelecionada()?.id === conta.id"
           (click)="selecionarConta(conta)"
           tabindex="0"
@@ -26,10 +36,11 @@
         >
           {{ conta.descricao }}
         </li>
+        <li class="vazio" *ngIf="totalContas() === 0">Nenhuma conta cadastrada.</li>
       </ul>
     </aside>
 
-    <main class="detalhe-conta" *ngIf="modoDetalhe()">
+    <main class="detalhe-conta" *ngIf="modoDetalhe(); else semSelecao">
       <h3>{{ contaSelecionada() ? 'Detalhes da conta' : 'Nova conta' }}</h3>
 
       <form [formGroup]="form" (ngSubmit)="salvar()">
@@ -41,19 +52,37 @@
           </small>
         </div>
 
-        <div class="acoes">
+        <div class="acoes" *ngIf="!confirmandoExclusao(); else confirmacao">
           <button type="submit" class="btn-primary">Salvar</button>
           <button type="button" class="btn-secondary" (click)="cancelar()">Cancelar</button>
           <button
             *ngIf="contaSelecionada()?.id"
             type="button"
             class="btn-danger"
-            (click)="excluir()"
+            (click)="pedirExclusao()"
           >
             Excluir
           </button>
         </div>
+
+        <ng-template #confirmacao>
+          <div class="confirmacao" role="alert">
+            <span>Excluir "{{ contaSelecionada()?.descricao }}"? Isso não pode ser desfeito.</span>
+            <div class="acoes">
+              <button type="button" class="btn-danger" (click)="excluir()">Sim, excluir</button>
+              <button type="button" class="btn-secondary" (click)="desistirExclusao()">Não</button>
+            </div>
+          </div>
+        </ng-template>
       </form>
     </main>
+
+    <ng-template #semSelecao>
+      <main class="detalhe-conta placeholder">
+        Selecione uma conta na lista ou clique em <strong>Nova conta</strong>.
+      </main>
+    </ng-template>
   </div>
+
+  <div class="aviso" *ngIf="aviso() as mensagem" role="status">{{ mensagem }}</div>
 </section>

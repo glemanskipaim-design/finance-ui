@@ -17,6 +17,16 @@ export class Conta implements OnInit {
   readonly contaSelecionada = signal<ContaModel | null>(null);
   readonly modoDetalhe = signal(false);
   readonly totalContas = computed(() => this.contas().length);
+  readonly ordemCrescente = signal(true);
+  readonly contasOrdenadas = computed(() => {
+    const fator = this.ordemCrescente() ? 1 : -1;
+    return [...this.contas()].sort(
+      (a, b) => fator * a.descricao.localeCompare(b.descricao, 'pt-BR', { sensitivity: 'base' }),
+    );
+  });
+  readonly confirmandoExclusao = signal(false);
+  readonly aviso = signal<string | null>(null);
+  private avisoTimer?: ReturnType<typeof setTimeout>;
 
   readonly form = new FormGroup({
     id: new FormControl<number | null>(null),
@@ -41,7 +51,12 @@ export class Conta implements OnInit {
     });
   }
 
+  alternarOrdem(): void {
+    this.ordemCrescente.update((crescente) => !crescente);
+  }
+
   selecionarConta(conta: ContaModel): void {
+    this.confirmandoExclusao.set(false);
     this.contaSelecionada.set(conta);
     this.modoDetalhe.set(true);
     this.form.reset({
@@ -51,6 +66,7 @@ export class Conta implements OnInit {
   }
 
   novaConta(): void {
+    this.confirmandoExclusao.set(false);
     this.contaSelecionada.set(null);
     this.modoDetalhe.set(true);
     this.form.reset({
@@ -89,11 +105,21 @@ export class Conta implements OnInit {
           id: contaSalva.id ?? null,
           descricao: contaSalva.descricao,
         });
+        this.mostrarAviso('Conta salva');
       },
     });
   }
 
+  pedirExclusao(): void {
+    this.confirmandoExclusao.set(true);
+  }
+
+  desistirExclusao(): void {
+    this.confirmandoExclusao.set(false);
+  }
+
   excluir(): void {
+    this.confirmandoExclusao.set(false);
     const contaSelecionada = this.contaSelecionada();
     const contaId = contaSelecionada?.id;
 
@@ -110,6 +136,7 @@ export class Conta implements OnInit {
           id: null,
           descricao: '',
         });
+        this.mostrarAviso('Conta excluída');
       },
     });
   }
@@ -127,5 +154,11 @@ export class Conta implements OnInit {
       id: null,
       descricao: '',
     });
+  }
+
+  private mostrarAviso(mensagem: string): void {
+    clearTimeout(this.avisoTimer);
+    this.aviso.set(mensagem);
+    this.avisoTimer = setTimeout(() => this.aviso.set(null), 2500);
   }
 }

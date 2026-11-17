@@ -1,0 +1,24 @@
+.topo {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 1rem 2rem;
+  background: var(--superficie);
+  border-bottom: 1px solid var(--borda);
+}
+
+.logo {
+  color: var(--destaque);
+  font-size: 1.4rem;
+}
+
+.marca {
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 0.02em;
+}
+
+.sub {
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+}
