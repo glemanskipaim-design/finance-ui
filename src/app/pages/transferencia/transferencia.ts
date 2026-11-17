@@ -32,7 +32,10 @@ export class Transferencia implements OnInit {
   });
 
   ngOnInit(): void {
-    this.contaService.listar().subscribe((contas) => this.contas.set(contas));
+    this.contaService.listar().subscribe({
+      next: (contas) => this.contas.set(contas),
+      error: (erro) => this.aviso.erro(erro),
+    });
   }
 
   transferir(): void {

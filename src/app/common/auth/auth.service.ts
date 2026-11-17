@@ -1,12 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
 import { catchError, map, Observable, of, tap } from 'rxjs';
-
-export interface Usuario {
-  id: number;
-  nome: string;
-  email: string;
-}
+import { Usuario } from './usuario.model';
 
 /**
  * Login, cadastro e logout.

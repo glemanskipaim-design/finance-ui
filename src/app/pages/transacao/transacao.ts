@@ -44,8 +44,14 @@ export class Transacao implements OnInit {
   });
 
   ngOnInit(): void {
-    this.contaService.listar().subscribe((contas) => this.contas.set(contas));
-    this.categoriaService.listar().subscribe((categorias) => this.categorias.set(categorias));
+    this.contaService.listar().subscribe({
+      next: (contas) => this.contas.set(contas),
+      error: (erro) => this.aviso.erro(erro),
+    });
+    this.categoriaService.listar().subscribe({
+      next: (categorias) => this.categorias.set(categorias),
+      error: (erro) => this.aviso.erro(erro),
+    });
     this.carregar();
     // Mudou um filtro: busca de novo na API.
     this.filtroConta.valueChanges.subscribe(() => this.carregar());
@@ -59,24 +65,33 @@ export class Transacao implements OnInit {
     });
   }
 
+  // {} = nova transação (ainda sem id); {id: 5, ...} = abrindo a transação 5.
   nova(): void {
     this.selecionada.set({} as TransacaoModel);
+    this.form.enable(); // pode ter ficado desabilitado ao abrir uma transferência
     this.form.reset({ tipo: 'D', dataTransacao: hoje(), contaId: this.filtroConta.value });
   }
 
-  abrir(t: TransacaoModel): void {
-    this.selecionada.set(t);
+  abrir(transacao: TransacaoModel): void {
+    this.selecionada.set(transacao);
     this.form.reset({
-      descricao: t.descricao,
-      valor: t.valor,
-      tipo: t.tipo,
-      dataTransacao: t.dataTransacao,
-      contaId: t.conta.id,
-      categoriaId: t.categoria?.id ?? null,
+      descricao: transacao.descricao,
+      valor: transacao.valor,
+      tipo: transacao.tipo,
+      dataTransacao: transacao.dataTransacao,
+      contaId: transacao.conta.id,
+      categoriaId: transacao.categoria?.id ?? null,
     });
     // Transferência não se edita (só exclui), para as duas pernas não ficarem diferentes.
-    if (t.transferencia) this.form.disable();
+    if (transacao.transferencia) this.form.disable();
     else this.form.enable();
+  }
+
+  titulo(): string {
+    const transacao = this.selecionada();
+    if (transacao?.transferencia) return 'Transferência';
+    if (transacao?.id) return 'Detalhes da transação';
+    return 'Nova transação';
   }
 
   fechar(): void {
@@ -109,13 +124,13 @@ export class Transacao implements OnInit {
   }
 
   excluir(): void {
-    const t = this.selecionada();
-    const pergunta = t?.transferencia
+    const transacao = this.selecionada();
+    const pergunta = transacao?.transferencia
       ? 'Excluir esta transferência? As duas transações (saída e entrada) serão excluídas.'
-      : `Excluir "${t?.descricao}"?`;
-    if (!t?.id || !confirm(pergunta)) return;
+      : `Excluir "${transacao?.descricao}"?`;
+    if (!transacao?.id || !confirm(pergunta)) return;
 
-    this.transacaoService.excluir(t.id).subscribe({
+    this.transacaoService.excluir(transacao.id).subscribe({
       next: () => {
         this.aviso.sucesso('Transação excluída');
         this.fechar();
