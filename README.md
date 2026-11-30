@@ -3,6 +3,13 @@
 Interface de gestão financeira feita com **Angular 22** + **Angular Material**.
 A API (Quarkus) está no repositório **finance-api**: ela precisa estar rodando em `http://localhost:8080`.
 
+## Rodar no navegador (GitHub Codespaces)
+
+[![Abrir no GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/glemanskipaim-design/finance-api?quickstart=1)
+
+O Codespace fica no repositório **finance-api** e já baixa este front junto: banco, API e front sobem
+sozinhos. Em 1 a 2 minutos, abra a aba **Ports** e clique na porta **4200 – Banco Sentry**.
+
 ## Telas
 
 - **Login / Criar conta**
