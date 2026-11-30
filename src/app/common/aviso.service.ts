@@ -20,7 +20,7 @@ export class AvisoService {
     if (erro instanceof HttpErrorResponse) {
       if (erro.error?.mensagem) return erro.error.mensagem;
       if (erro.error?.violations?.length) return erro.error.violations[0].message;
-      if (erro.status === 0) return 'API fora do ar (http://localhost:8080)';
+      if (erro.status === 0) return 'API fora do ar';
     }
     return 'Erro inesperado';
   }
